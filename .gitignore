@@ -1,0 +1,4 @@
+__pycache__/
+test-artifacts/
+*.pyc
+.DS_Store
