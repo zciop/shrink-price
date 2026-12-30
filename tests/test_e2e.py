@@ -25,16 +25,6 @@ SHOTS_DIR = pathlib.Path(os.environ.get("SHRINK_SHOTS_DIR", str(ART_DIR / "scree
 SHOTS_DIR.mkdir(parents=True, exist_ok=True)
 ART_DIR.mkdir(parents=True, exist_ok=True)
 
-# 이 실행 환경에는 Chromium 런타임 라이브러리가 .browser-libs에 따로 풀려 있다. 일반 PC에는 없어도 된다.
-_LOCAL_LIBS = pathlib.Path("/workspace/.browser-libs")
-if _LOCAL_LIBS.exists():
-    _paths = [
-        str(_LOCAL_LIBS / "usr" / "lib" / "x86_64-linux-gnu"),
-        str(_LOCAL_LIBS / "lib" / "x86_64-linux-gnu"),
-    ]
-    _cur = os.environ.get("LD_LIBRARY_PATH")
-    os.environ["LD_LIBRARY_PATH"] = ":".join(_paths + ([_cur] if _cur else []))
-
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 REQUIRED_CATS = ["과자", "우유", "휴지", "라면", "참치", "커피", "세제", "초콜릿", "물티슈", "식빵"]
