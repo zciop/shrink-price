@@ -7,7 +7,7 @@ localStorage 최고 기록 유지(reload), 콘솔 에러 0, 외부 요청 0, 레
 
 실행:
     python3 tests/test_e2e.py
-스크린샷: SHRINK_SHOTS_DIR (기본 /workspace/downloads/shrink-price-shots)
+스크린샷: SHRINK_SHOTS_DIR (기본 test-artifacts/screenshots)
 """
 import http.server
 import json
@@ -20,8 +20,8 @@ import threading
 import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SHOTS_DIR = pathlib.Path(os.environ.get("SHRINK_SHOTS_DIR", "/workspace/downloads/shrink-price-shots"))
 ART_DIR = ROOT / "test-artifacts"
+SHOTS_DIR = pathlib.Path(os.environ.get("SHRINK_SHOTS_DIR", str(ART_DIR / "screenshots")))
 SHOTS_DIR.mkdir(parents=True, exist_ok=True)
 ART_DIR.mkdir(parents=True, exist_ok=True)
 

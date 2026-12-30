@@ -84,7 +84,7 @@ python3 tests/test_e2e.py
   정답/오답 판정, 콤보·절약액 누적, 단가·배신율·총량 환산 표시, 도장·내 선택 표시, 엔딩 등급·영수증 라인,
   결과 복사(클립보드 일치), **reload 후 localStorage 최고 기록 유지**, 두 번째 판에서 최고 기록 보존,
   콘솔 에러 0, 페이지 에러 0, 외부 요청 0, 가로 오버플로 0, 글씨·버튼 크기.
-- 스크린샷과 리포트: `SHRINK_SHOTS_DIR` (기본 `/workspace/downloads/shrink-price-shots`),
+- 스크린샷과 리포트: 기본 `test-artifacts/screenshots/`(환경변수 `SHRINK_SHOTS_DIR`로 변경 가능),
   `test-artifacts/test-report.json`. 리눅스 CI에서 Chromium 시스템 라이브러리가 없으면
   `playwright install --with-deps chromium`을 실행하세요.
 
