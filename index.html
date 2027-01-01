@@ -648,6 +648,8 @@ transition:border-color .15s ease,background .15s ease,transform .12s ease;-webk
     <span class="gh-fine">가상의 브랜드·상품 · 실제 가격과 무관 (참고용)</span>
     <span class="gh-dot" aria-hidden="true">·</span>
     <a class="gh-issue" data-gh="issue" href="https://github.com/zciop/shrink-price/issues" target="_blank" rel="noopener noreferrer">피드백·버그 제보 (GitHub Issues) <span aria-hidden="true">↗</span></a>
+    <span class="gh-dot" aria-hidden="true">·</span>
+    <span class="gh-core" data-gh="core">이런 한국어 페이지를 직접 만든다면 <a class="gh-issue" data-gh="core-link" data-core="jopan-i" href="https://zciop.github.io/jopan-i/" target="_blank" rel="noopener noreferrer" title="조판이 — 한국어 웹페이지 조판 검사 (Chrome 사이드패널 확장)">조판이</a> · <a class="gh-issue" data-gh="core-link" data-core="steam-page-lint" href="https://github.com/zciop/steam-page-lint" target="_blank" rel="noopener noreferrer" title="steam-page-lint — Steam 스토어 페이지 출시 전 프리플라이트 린터">steam-page-lint</a> · <a class="gh-issue" data-gh="core-link" data-core="hangul-ui-lint" href="https://github.com/zciop/hangul-ui-lint" target="_blank" rel="noopener noreferrer" title="hangul-ui-lint — 한국어 UI 16룰 정적 린터">hangul-ui-lint</a></span>
   </p>
   <span class="gh-sr" data-gh="status" role="status" aria-live="polite"></span>
 </section>
@@ -725,6 +727,10 @@ transition:border-color .15s ease,background .15s ease,transform .12s ease;-webk
   });
   var issueLink = root.querySelector('a[data-gh="issue"]');
   if (issueLink) issueLink.addEventListener('click', function () { track('issue/' + CFG.repo); });
+  var coreLinks = Array.prototype.slice.call(root.querySelectorAll('a[data-gh="core-link"]'));
+  coreLinks.forEach(function (a) {
+    a.addEventListener('click', function () { track('core/' + CFG.repo + '/' + (a.getAttribute('data-core') || 'link')); });
+  });
 
   var rerollBtn = root.querySelector('[data-gh="reroll"]');
   if (rerollBtn && CFG.pool && CFG.pool.length > 2 && nextLinks.length === 2) {
